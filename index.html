@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gradiente Descendente | Cálculo II</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">∇ Gradiente Descendente</div>
+
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#matematica">Matemática</a>
+            <a href="#simulador">Simulador</a>
+            <a href="#comparacao">Comparação</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+
+        <div class="hero-content">
+            <span class="tag">PROJETO DE CÁLCULO II</span>
+
+            <h1>Como a Inteligência Artificial aprende?</h1>
+
+            <p>
+                Entenda como as derivadas parciais e o vetor gradiente
+                são utilizados para minimizar erros durante o treinamento
+                de modelos de Inteligência Artificial.
+            </p>
+
+            <div class="hero-equation">
+                f(x, y) = x² + y²
+            </div>
+        </div>
+
+    </section>
+
+    <main class="container">
+
+        <!-- FUNDAMENTAÇÃO MATEMÁTICA -->
+
+        <section id="matematica">
+
+            <div class="section-title">
+                <span>FUNDAMENTAÇÃO MATEMÁTICA</span>
+                <h2>O que está por trás do algoritmo?</h2>
+
+                <p>
+                    Utilizamos conceitos de Cálculo II para encontrar
+                    o ponto mínimo de uma função.
+                </p>
+            </div>
+
+            <div class="cards">
+
+                <article class="card">
+                    <div class="card-number">01</div>
+
+                    <h3>Função de erro</h3>
+
+                    <p>
+                        Mede o erro do modelo. Nosso objetivo é encontrar
+                        os valores de x e y que produzem o menor resultado.
+                    </p>
+
+                    <div class="equation">
+                        f(x, y) = x² + y²
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-number">02</div>
+
+                    <h3>Derivadas parciais</h3>
+
+                    <p>
+                        Indicam como a função varia quando alteramos
+                        uma variável enquanto mantemos a outra constante.
+                    </p>
+
+                    <div class="equation">
+                        fx = 2x | fy = 2y
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-number">03</div>
+
+                    <h3>Vetor gradiente</h3>
+
+                    <p>
+                        Reúne as derivadas parciais e aponta para
+                        a direção de maior crescimento da função.
+                    </p>
+
+                    <div class="equation">
+                        ∇f = (2x, 2y)
+                    </div>
+                </article>
+
+            </div>
+
+            <article class="card update-card">
+
+                <h3>Regra de atualização</h3>
+
+                <p>
+                    Para minimizar a função, caminhamos na direção
+                    contrária ao gradiente. A taxa de aprendizado
+                    determina o tamanho de cada passo.
+                </p>
+
+                <div class="equation">
+                    x ← x − α · 2x
+                    <br>
+                    y ← y − α · 2y
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- SIMULADOR -->
+
+        <section id="simulador" class="section-spacing">
+
+            <div class="section-title">
+                <span>DEMONSTRAÇÃO PRÁTICA</span>
+
+                <h2>Simulador de gradiente descendente</h2>
+
+                <p>
+                    Modifique os parâmetros e observe como o algoritmo
+                    se comporta nas curvas de nível.
+                </p>
+            </div>
+
+            <div class="simulator">
+
+                <div class="simulator-grid">
+
+                    <div class="controls">
+
+                        <div class="control-group">
+
+                            <label for="rate">
+                                Taxa de aprendizado (α)
+
+                                <strong id="rateValue">0.30</strong>
+                            </label>
+
+                            <input
+                                type="range"
+                                id="rate"
+                                min="0.01"
+                                max="1.10"
+                                step="0.01"
+                                value="0.30"
+                            >
+
+                            <div class="range-info">
+                                <span>0.01</span>
+                                <span>1.10</span>
+                            </div>
+
+                        </div>
+
+                        <div class="control-group">
+
+                            <label for="steps">
+                                Número de passos
+
+                                <strong id="stepsValue">20</strong>
+                            </label>
+
+                            <input
+                                type="range"
+                                id="steps"
+                                min="5"
+                                max="40"
+                                step="1"
+                                value="20"
+                            >
+
+                            <div class="range-info">
+                                <span>5 passos</span>
+                                <span>40 passos</span>
+                            </div>
+
+                        </div>
+
+                        <button class="btn btn-primary" id="run">
+                            Executar algoritmo
+                        </button>
+
+                        <button class="btn btn-secondary" id="reset">
+                            Restaurar valores
+                        </button>
+
+                        <div class="status" id="status">
+                            Aguardando execução.
+                        </div>
+
+                    </div>
+
+                    <div class="plot-container">
+                        <div id="mainPlot"></div>
+                    </div>
+
+                </div>
+
+                <div class="metrics">
+
+                    <div class="metric">
+                        <span>Erro inicial</span>
+                        <strong>25</strong>
+                    </div>
+
+                    <div class="metric">
+                        <span>Erro final</span>
+                        <strong id="finalError">--</strong>
+                    </div>
+
+                    <div class="metric">
+                        <span>Ponto final (x, y)</span>
+                        <strong id="finalPoint">--</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMPARAÇÃO -->
+
+        <section id="comparacao" class="section-spacing">
+
+            <div class="section-title">
+                <span>ANÁLISE DOS RESULTADOS</span>
+
+                <h2>Comparando diferentes taxas</h2>
+
+                <p>
+                    Mantemos o mesmo ponto inicial e variamos
+                    a taxa de aprendizado.
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+
+                <article class="comparison-card">
+                    <h3>Taxa α = 0.05</h3>
+                    <p>Convergência lenta</p>
+                    <div id="plot1" class="mini-plot"></div>
+                </article>
+
+                <article class="comparison-card">
+                    <h3>Taxa α = 0.3</h3>
+                    <p>Convergência rápida</p>
+                    <div id="plot2" class="mini-plot"></div>
+                </article>
+
+                <article class="comparison-card">
+                    <h3>Taxa α = 0.9</h3>
+                    <p>Convergência com oscilações</p>
+                    <div id="plot3" class="mini-plot"></div>
+                </article>
+
+                <article class="comparison-card">
+                    <h3>Taxa α = 1.05</h3>
+                    <p>Divergência</p>
+                    <div id="plot4" class="mini-plot"></div>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ETAPAS DO ALGORITMO -->
+
+        <section class="section-spacing">
+
+            <div class="section-title">
+                <span>ENTENDENDO O PROCESSO</span>
+
+                <h2>Como o algoritmo funciona?</h2>
+            </div>
+
+            <div class="steps">
+
+                <article class="step">
+                    <div class="step-number">01</div>
+
+                    <h3>Ponto inicial</h3>
+
+                    <p>
+                        O algoritmo começa em uma posição inicial.
+                        Neste exemplo, utilizamos (4, 3).
+                    </p>
+                </article>
+
+                <article class="step">
+                    <div class="step-number">02</div>
+
+                    <h3>Calcula o gradiente</h3>
+
+                    <p>
+                        Calculamos as derivadas parciais no ponto
+                        em que estamos.
+                    </p>
+                </article>
+
+                <article class="step">
+                    <div class="step-number">03</div>
+
+                    <h3>Atualiza os valores</h3>
+
+                    <p>
+                        Subtraímos o gradiente multiplicado pela
+                        taxa de aprendizado.
+                    </p>
+                </article>
+
+                <article class="step">
+                    <div class="step-number">04</div>
+
+                    <h3>Repete o processo</h3>
+
+                    <p>
+                        O processo continua até nos aproximarmos
+                        do ponto mínimo.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>Projeto de Cálculo II | Gradiente Descendente</p>
+        <p>
+            Aplicação de derivadas parciais na Inteligência Artificial
+        </p>
+    </footer>
+
+</body>
+</html>
